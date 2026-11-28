@@ -1,0 +1,20 @@
+/* CSS thuần, tiếp nối các class trong source TV2. */
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #172b46; }
+a { color: #1855bc; } .bo_cuc { display: flex; min-height: 100vh; }
+.thanh_ben { width: 230px; background: white; border-right: 1px solid #dce4ee; padding: 26px 18px; flex-shrink: 0; }
+.thuong_hieu { font-weight: bold; color: #245bd3; font-size: 19px; } .thanh_ben nav { margin-top: 35px; }
+.thanh_ben nav a { display: block; text-decoration: none; color: #374e6a; padding: 13px 10px; border-radius: 6px; }
+.thanh_ben nav a:hover { background: #eaf2ff; color: #245bd3; }
+.noi_dung { flex: 1; min-width: 0; } .dau_trang { background: white; border-bottom: 1px solid #dce4ee; padding: 20px 30px; display: flex; justify-content: space-between; gap: 15px; }
+.khung_trang { width: 94%; max-width: 1120px; margin: 25px auto; } h1 { font-size: 27px; } h2 { font-size: 19px; }
+.hop_noi_dung { background: white; border: 1px solid #dce4ee; border-radius: 10px; padding: 22px; margin-top: 20px; overflow-x: auto; }
+.chu_mo { color: #61748b; } .hop_loi { color: #a32d2d; background: #fff0f0; border: 1px solid #f1c4c4; padding: 10px; margin: 15px 0; }
+.bang { width: 100%; border-collapse: collapse; margin-top: 15px; } .bang th, .bang td { border-bottom: 1px solid #e4eaf1; padding: 11px 8px; text-align: left; vertical-align: top; } .bang th { background: #f4f7fb; }
+.o_nhap { margin-bottom: 15px; } .o_nhap label { display: block; margin-bottom: 5px; font-weight: bold; }
+.o_nhap input, .o_nhap select, .o_nhap textarea { width: 100%; max-width: 700px; padding: 9px; border: 1px solid #cbd6e3; border-radius: 5px; font: inherit; }
+.nut { display: inline-block; padding: 9px 13px; border: 1px solid #245bd3; border-radius: 5px; text-decoration: none; font-size: 14px; cursor: pointer; }
+.nut_chinh { color: white; background: #245bd3; } .nut_phu { color: #245bd3; background: white; } .nhom_nut { margin-top: 20px; }
+.tong_quan { display: flex; gap: 15px; flex-wrap: wrap; } .o_thong_ke { flex: 1; min-width: 180px; padding: 20px; background: white; border: 1px solid #dce4ee; border-radius: 8px; }
+.dang_nhap { width: 94%; max-width: 480px; margin: 70px auto; } .canh_bao { color: #9d6600; } .het_han { color: #a32d2d; }
+@media (max-width: 760px) { .bo_cuc { display: block; } .thanh_ben { width: 100%; } .thanh_ben nav { margin-top: 10px; } .dau_trang { flex-wrap: wrap; } }

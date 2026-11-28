@@ -1,0 +1,6 @@
+<?php
+require 'chung.php'; $nhan_vien=can_dang_nhap(['quan_tri','y_te']);
+$danh_sach=$conn->query("SELECT t.id,n.ho_ten,v.ten_vac_xin FROM tiep_nhan t JOIN nguoi_tiem n ON n.id=t.id_nguoi_tiem JOIN vac_xin v ON v.id=t.id_vac_xin JOIN sang_loc s ON s.id_tiep_nhan=t.id JOIN chi_tiet_hoa_don c ON c.id_tiep_nhan=t.id JOIN hoa_don h ON h.id=c.id_hoa_don LEFT JOIN mui_tiem m ON m.id_tiep_nhan=t.id WHERE s.ket_qua='duoc_chi_dinh' AND h.trang_thai='da_thanh_toan' AND v.trang_thai='dang_dung' AND v.han_su_dung>=CURDATE() AND m.id IS NULL ORDER BY t.id")->fetchAll();
+$tieu_de='Chờ xác nhận tiêm'; require 'dau_trang.php';
+?>
+<section class="hop_noi_dung"><h1>Chờ xác nhận tiêm</h1><p class="chu_mo">Chỉ xác nhận sau khi nhân viên đã thực sự tiêm.</p><table class="bang"><thead><tr><th>Mã lượt</th><th>Người tiêm</th><th>Vắc xin</th><th>Thao tác</th></tr></thead><tbody><?php foreach($danh_sach as $dong): ?><tr><td><?= (int)$dong['id'] ?></td><td><?= hien_thi($dong['ho_ten']) ?></td><td><?= hien_thi($dong['ten_vac_xin']) ?></td><td><a href="xac_nhan_tiem.php?id=<?= (int)$dong['id'] ?>">Xác nhận tiêm</a></td></tr><?php endforeach; ?><?php if(!$danh_sach): ?><tr><td colspan="4">Không có lượt chờ xác nhận.</td></tr><?php endif; ?></tbody></table></section><?php require 'cuoi_trang.php'; ?>
